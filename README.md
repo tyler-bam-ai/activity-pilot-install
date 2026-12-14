@@ -7,7 +7,7 @@ maintained privately; this repo only distributes the installers.
 
 - **macOS:** https://github.com/tyler-bam-ai/activity-pilot-install/releases/latest/download/ActivityPilot.pkg
 - **macOS Screen Recording profile:** https://github.com/tyler-bam-ai/activity-pilot-install/releases/latest/download/ActivityPilot-ScreenRecording.mobileconfig
-- **Windows 11:** https://github.com/tyler-bam-ai/activity-pilot-install/releases/latest/download/ActivityPilot.exe
+- **Windows 11:** https://github.com/tyler-bam-ai/activity-pilot-install/releases/latest/download/ActivityPilot.msi
 
 ## What it collects
 
@@ -22,14 +22,16 @@ is reduced on the device to non-identifying categories and counts.
    Recording so the agent can measure on-screen text density and motion on-device —
    it never stores or sends any image or text).
 2. Install `ActivityPilot.pkg` (signed + notarized). It installs a per-user background
-   agent that starts at login.
+   agent that starts at login. The upload settings are built in: nothing to copy.
 
 ## Install — Windows 11
 
-Run `ActivityPilot.exe` at logon (Scheduled Task or Run key via MDM). Self-contained,
-no runtime to install.
+Install `ActivityPilot.msi` (silent: `msiexec /i ActivityPilot.msi /qn`). It starts the
+agent at each user's sign-in, and the upload settings are built in: nothing to copy.
+Self-contained, no runtime to install. If an MDM installs it while someone is signed
+in, the agent starts at their next sign-in.
 
 ## Where data goes
 
 The agent spools locally and uploads on a timer to the endpoint in its config file,
-set at deploy. With no endpoint set it collects locally only.
+built into the installers. With no endpoint set it collects locally only.
